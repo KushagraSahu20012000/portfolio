@@ -1,0 +1,17 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KS AI orbit favicon">
+  <defs>
+    <linearGradient id="bg" x1="10" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1B2633" />
+      <stop offset="1" stop-color="#0F1720" />
+    </linearGradient>
+    <linearGradient id="stroke" x1="16" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00D4FF" />
+      <stop offset="1" stop-color="#2EE6A6" />
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#bg)" />
+  <circle cx="32" cy="32" r="17" stroke="url(#stroke)" stroke-width="3" opacity="0.95" />
+  <path d="M23 25.5H27.5V38.5H23V25.5ZM28.5 32L35.5 25.5H41L33.2 32L41.2 38.5H35.4L28.5 32.5V38.5H24.5V32H28.5Z" fill="#EAF4FF" />
+  <circle cx="47.5" cy="20" r="3" fill="#7DF5CC" />
+</svg>
