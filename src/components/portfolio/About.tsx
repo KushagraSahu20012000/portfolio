@@ -4,13 +4,16 @@ const About = () => {
   return (
     <section id="about" className="py-24">
       <div className="container">
-        <div className="grid md:grid-cols-[1fr_1.6fr] gap-12 items-start">
+        <div className="mb-10 max-w-3xl">
+          <p className="text-xs uppercase tracking-[0.25em] text-primary mb-4">01 — About</p>
+          <h2 className="font-display text-3xl md:text-4xl font-bold">
+            I turn ambiguity <span className="text-primary">into</span> signal.
+          </h2>
+        </div>
+
+        <div className="grid md:grid-cols-[minmax(0,18rem)_1fr] gap-12 items-start">
           <div>
-            <p className="text-xs uppercase tracking-[0.25em] text-primary mb-4">01 — About</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
-              I see data <span className="text-primary">before</span> I see opinions.
-            </h2>
-            <div className="neu-sm p-4 w-full max-w-xs text-muted-foreground">
+            <div className="neu-sm p-4 w-full max-w-xs text-muted-foreground mx-auto md:mx-0">
               <GaussianCurve className="w-full h-auto" />
               <p className="text-[10px] uppercase tracking-widest mt-2 text-center">priors → posteriors</p>
             </div>
@@ -18,24 +21,27 @@ const About = () => {
 
           <div className="space-y-5 text-muted-foreground leading-relaxed">
             <p>
-              I'm a Data Scientist at core — a polymath and first-principles thinker who happens to
-              build AI systems because that's where demand and opportunity have converged.
+              Hi, this is Kushagra, a data scientist at core: a polymath and first-principles
+              thinker who builds AI systems where messy problems can be made measurable. The
+              instinct for patterns, logic, and systems started early for me, and it still shapes
+              how I think and build.
             </p>
             <p>
-              My method is unfashionably simple: form a falsifiable hypothesis, instrument the system,
-              read the logs, and let evidence override intuition. Most "magic" in production AI is
-              just careful measurement and a willingness to be wrong fast.
+              My method is simple: start with a falsifiable hypothesis, instrument the system,
+              derive insights from its behavior, and let evidence outrank intuition. Most of what
+              looks like magic in production AI is disciplined measurement, fast iteration, and the
+              willingness to be wrong quickly.
             </p>
             <p>
-              I work best where domain ambiguity meets quantitative rigor — translating tribal
-              knowledge into measurable signals, and convincing stakeholders with data instead of
-              decibels.
+              I do my best work where domain ambiguity meets quantitative rigor, turning tribal
+              knowledge into measurable signals, clear evaluation frameworks, and decisions people
+              can trust.
             </p>
             <div className="grid sm:grid-cols-3 gap-3 pt-4">
               {[
                 "First-principles",
-                "Falsification > opinion",
-                "Polymath toolbox",
+                "Falsification",
+                "Polymath",
               ].map((tag) => (
                 <div key={tag} className="neu-sm px-4 py-3 text-xs text-center text-foreground">
                   {tag}

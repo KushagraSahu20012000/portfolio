@@ -3,8 +3,8 @@ import { Award, GraduationCap, ExternalLink } from "lucide-react";
 const items = [
   {
     icon: Award,
-    title: "TSIA 2025 — Best AI in Professional Services",
-    sub: "Cisco Systems · Award PDF",
+    title: "TSIA Star Awards Winner 2025 — AI in Professional Services",
+    sub: "Official use-case document",
     href: "https://cdn.prod.website-files.com/65932a5f2ab5244b61f0cc94/68cb3255276700e287572fdc_A-1814%20Cisco%20Systems%202025%20AI%20Excellence%20in%20Professional%20Services.pdf",
   },
   {
@@ -15,7 +15,7 @@ const items = [
   },
   {
     icon: GraduationCap,
-    title: "B.Tech, Computer Science & Engineering",
+    title: "B.Tech, Computer Science",
     sub: "LNCT, Bhopal · CGPA 8.5",
   },
 ];

@@ -3,13 +3,13 @@ const roles = [
     company: "Persistent Systems",
     title: "Senior Software Engineer — Data Science",
     period: "Jul 2024 — Present",
-    body: "Leading design and evaluation of multi-LLM retrieval pipelines for enterprise clients. Owns metric definition, evaluation harnesses, and architectural decisions. Contributed to a TSIA-award-winning AI product.",
+    body: "Leading design and evaluation of LLM chains and orchestration pipelines for enterprise clients. Owns metric definition, evaluation harnesses, and architectural decisions. Contributed to a TSIA-award-winning AI product.",
   },
   {
     company: "Persistent Systems",
     title: "Software Engineer — Data Science",
     period: "Jul 2022 — Jul 2024",
-    body: "Built ML and NLP solutions across healthcare, market intelligence, and enterprise search — from PySpark pipelines on Azure Synapse to RAG prototypes and Streamlit decision tools.",
+    body: "Worked on CKD analysis across large-scale healthcare data using PySpark and Azure Synapse, focusing on quality-checked signals and population-level insights. Also contributed through internal trainings, rapid POCs, internal projects, and hackathons across data and AI themes.",
   },
 ];
 
@@ -19,7 +19,7 @@ const Experience = () => (
       <div className="mb-12 max-w-2xl">
         <p className="text-xs uppercase tracking-[0.25em] text-primary mb-4">04 — Experience</p>
         <h2 className="font-display text-3xl md:text-4xl font-bold">
-          Production AI, <span className="text-primary">measured</span>.
+          Production systems, <span className="text-primary">real constraints</span>.
         </h2>
       </div>
 

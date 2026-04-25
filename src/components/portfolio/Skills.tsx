@@ -1,6 +1,19 @@
 const skillGroups = [
-  { title: "Methods", items: ["Machine Learning", "NLP", "Time Series", "GenAI / RAG", "Evaluation", "Statistics"] },
-  { title: "Stack", items: ["Python", "PyTorch", "TensorFlow", "scikit-learn", "PySpark", "SQL"] },
+  {
+    title: "Methods",
+    items: [
+      "Machine Learning",
+      "NLP",
+      "Time Series",
+      "GenAI / RAG",
+      "Prompt Engineering",
+      "Evaluation",
+      "System Design",
+      "AI Native",
+      "Statistics",
+    ],
+  },
+  { title: "Stack", items: ["Python", "Langchain", "LLM", "TensorFlow", "scikit-learn", "PySpark", "SQL"] },
   { title: "Platform", items: ["Azure Synapse", "Databricks", "Weaviate", "Streamlit", "Docker", "Git"] },
 ];
 
@@ -10,7 +23,7 @@ const Skills = () => (
       <div className="mb-12 max-w-2xl">
         <p className="text-xs uppercase tracking-[0.25em] text-primary mb-4">02 — Skills</p>
         <h2 className="font-display text-3xl md:text-4xl font-bold">
-          A polymath toolbox, used <span className="text-primary">on purpose</span>.
+          Methods, tools, and systems thinking, used <span className="text-primary">on purpose</span>.
         </h2>
       </div>
 

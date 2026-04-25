@@ -1,10 +1,18 @@
-import { Sparkline, ConfusionMatrix, GaussianCurve, RegressionScatter } from "@/components/motifs/Motifs";
+import { Sparkline, ConfusionMatrix, NeuralNet, FlowChartGlow } from "@/components/motifs/Motifs";
 
 const stats = [
-  { label: "Years in Data Science", value: "4+", motif: <Sparkline className="w-full h-auto text-muted-foreground" /> },
-  { label: "TSIA AI Award", value: "2025", motif: <ConfusionMatrix className="w-12 h-12 mx-auto text-muted-foreground" /> },
-  { label: "Pipeline Recall", value: "~80%", motif: <GaussianCurve className="w-full h-auto text-muted-foreground" /> },
-  { label: "Projects / month", value: "200–400", motif: <RegressionScatter className="w-full h-auto text-muted-foreground" /> },
+  { title: "Data Science", meta: "Practicing for 6+ years", motif: <Sparkline className="w-full h-auto text-muted-foreground" /> },
+  { title: "Systems Thinker", meta: "End to end", motif: <FlowChartGlow className="w-24 h-auto text-muted-foreground" /> },
+  { title: "Evaluation First", meta: "Measure before scale", motif: <ConfusionMatrix className="w-12 h-12 mx-auto text-muted-foreground" /> },
+  {
+    title: "Gen AI Engineer",
+    meta: "2+ years professional/enterprise experience",
+    motif: (
+      <div className="relative -mt-2 translate-x-1 scale-[1.12]">
+        <NeuralNet className="w-24 h-auto text-muted-foreground" />
+      </div>
+    ),
+  },
 ];
 
 const Stats = () => (
@@ -12,13 +20,13 @@ const Stats = () => (
     <div className="container">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
         {stats.map((s) => (
-          <div key={s.label} className="neu p-6 flex flex-col gap-4">
-            <div className="neu-inset p-4 h-20 flex items-center justify-center">
+          <div key={s.title} className="neu p-6 flex flex-col gap-4">
+            <div className="neu-inset overflow-visible p-4 h-20 flex items-center justify-center">
               {s.motif}
             </div>
             <div>
-              <div className="font-display text-3xl md:text-4xl font-bold text-primary text-glow">{s.value}</div>
-              <div className="text-xs uppercase tracking-widest text-muted-foreground mt-1">{s.label}</div>
+              <div className="font-display text-2xl md:text-3xl font-bold text-primary text-glow leading-tight">{s.title}</div>
+              <div className="text-xs uppercase tracking-widest text-muted-foreground mt-2">{s.meta}</div>
             </div>
           </div>
         ))}

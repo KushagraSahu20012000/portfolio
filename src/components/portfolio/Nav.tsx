@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 const links = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Work" },
+  { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
 ];
@@ -36,12 +36,6 @@ const Nav = () => {
               </li>
             ))}
           </ul>
-          <a
-            href="/case-study/cisco-tsia"
-            className="ml-1 neu-pressable px-4 py-2 text-xs uppercase tracking-widest text-primary"
-          >
-            Case study
-          </a>
         </nav>
       </div>
     </header>

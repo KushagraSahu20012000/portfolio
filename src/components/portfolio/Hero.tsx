@@ -1,7 +1,167 @@
+import { useEffect, useRef, useState } from "react";
 import { Github, Linkedin, Mail, Award, ArrowDown } from "lucide-react";
-import { RegressionScatter, AIRobot } from "@/components/motifs/Motifs";
+import { AIRobot } from "@/components/motifs/Motifs";
+
+type RobotTrail = {
+  id: number;
+  x: number;
+  y: number;
+  opacity: number;
+  scale: number;
+  rotation: number;
+  size: number;
+};
+
+const ROBOT_ORBIT_DURATION_MS = 760;
+const MAX_ROBOT_TRAILS = 18;
+const ROBOT_START_ANGLE_DEG = 42;
+
+const pointOnOrbit = (angleDeg: number, radius: number) => {
+  const angleRad = (angleDeg * Math.PI) / 180;
+
+  return {
+    x: Math.cos(angleRad) * radius,
+    y: Math.sin(angleRad) * radius,
+  };
+};
 
 const Hero = () => {
+  const [isLightTheme, setIsLightTheme] = useState(() => {
+    if (typeof document === "undefined") {
+      return false;
+    }
+
+    return document.documentElement.getAttribute("data-theme") === "light";
+  });
+  const [orbitAngle, setOrbitAngle] = useState(ROBOT_START_ANGLE_DEG);
+  const [orbitRadius, setOrbitRadius] = useState(136);
+  const [isOrbiting, setIsOrbiting] = useState(false);
+  const [robotTrails, setRobotTrails] = useState<RobotTrail[]>([]);
+
+  const orbitHostRef = useRef<HTMLDivElement | null>(null);
+  const orbitFrameRef = useRef<number | null>(null);
+  const orbitStartRef = useRef(0);
+  const orbitRadiusRef = useRef(148);
+  const trailIdRef = useRef(0);
+
+  useEffect(() => {
+    const root = document.documentElement;
+
+    const syncTheme = () => {
+      setIsLightTheme(root.getAttribute("data-theme") === "light");
+    };
+
+    syncTheme();
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const heroImageSrc = isLightTheme ? "/kushagra-hero-light.png" : "/kushagra-hero.png";
+
+  useEffect(() => {
+    orbitRadiusRef.current = orbitRadius;
+  }, [orbitRadius]);
+
+  useEffect(() => {
+    const host = orbitHostRef.current;
+    if (!host) {
+      return;
+    }
+
+    const updateRadius = () => {
+      const width = host.getBoundingClientRect().width;
+      const nextRadius = Math.max(96, width / 2 - 8);
+      setOrbitRadius(nextRadius);
+      orbitRadiusRef.current = nextRadius;
+    };
+
+    updateRadius();
+
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(updateRadius);
+      observer.observe(host);
+
+      return () => observer.disconnect();
+    }
+
+    window.addEventListener("resize", updateRadius);
+    return () => window.removeEventListener("resize", updateRadius);
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (orbitFrameRef.current !== null) {
+        window.cancelAnimationFrame(orbitFrameRef.current);
+      }
+    },
+    [],
+  );
+
+  const triggerRobotOrbit = () => {
+    if (isOrbiting) {
+      return;
+    }
+
+    if (orbitFrameRef.current !== null) {
+      window.cancelAnimationFrame(orbitFrameRef.current);
+      orbitFrameRef.current = null;
+    }
+
+    setIsOrbiting(true);
+    setRobotTrails([]);
+    orbitStartRef.current = performance.now();
+
+    const step = (timestamp: number) => {
+      const elapsed = timestamp - orbitStartRef.current;
+      const progress = Math.min(elapsed / ROBOT_ORBIT_DURATION_MS, 1);
+      const nextAngle = ROBOT_START_ANGLE_DEG + progress * 360;
+
+      setOrbitAngle(nextAngle);
+
+      const point = pointOnOrbit(nextAngle, orbitRadiusRef.current);
+
+      setRobotTrails((current) => {
+        const decayed = current
+          .map((trail) => ({
+            ...trail,
+            opacity: trail.opacity * 0.87,
+            scale: trail.scale * 0.975,
+            rotation: trail.rotation + 9,
+          }))
+          .filter((trail) => trail.opacity > 0.035)
+          .slice(0, MAX_ROBOT_TRAILS - 1);
+
+        return [
+          {
+            id: (trailIdRef.current += 1),
+            x: point.x,
+            y: point.y,
+            opacity: 0.78,
+            scale: 1,
+            rotation: Math.random() * 360,
+            size: 3.5 + Math.random() * 4.5,
+          },
+          ...decayed,
+        ];
+      });
+
+      if (progress < 1) {
+        orbitFrameRef.current = window.requestAnimationFrame(step);
+        return;
+      }
+
+      setOrbitAngle(ROBOT_START_ANGLE_DEG);
+      setIsOrbiting(false);
+      setTimeout(() => setRobotTrails([]), 180);
+      orbitFrameRef.current = null;
+    };
+
+    orbitFrameRef.current = window.requestAnimationFrame(step);
+  };
+
   return (
     <section id="home" className="relative min-h-[92vh] flex items-center pt-24 pb-16">
       <div className="container relative z-10">
@@ -13,20 +173,20 @@ const Hero = () => {
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-6">
-              Data Scientist <span className="text-primary text-glow">at core.</span>
+              Data Scientist <span className="text-primary text-glow">by foundation.</span>
               <br />
-              <span className="text-muted-foreground font-medium">AI engineer by demand.</span>
+              <span className="text-muted-foreground font-medium">AI engineer in practice.</span>
             </h1>
 
             <p className="text-base md:text-lg text-muted-foreground max-w-xl mb-10 leading-relaxed">
-              Polymath · First-principles thinker · Driving decisions through{" "}
-              <span className="text-foreground">falsification</span>, not opinion.
+              Polymath · First-principles thinker · Making decisions by{" "}
+              <span className="text-foreground">evidence</span>, not assumption.
             </p>
 
             <div className="flex flex-wrap gap-4 mb-10">
-              <a href="/case-study/cisco-tsia" className="neu-pressable px-6 py-3 inline-flex items-center gap-2 text-sm font-medium text-primary">
-                <Award className="w-4 h-4" />
-                View TSIA case study
+              <a href="#projects" className="neu-pressable px-6 py-3 inline-flex items-center gap-2 text-sm font-medium text-primary">
+                <ArrowDown className="w-4 h-4" />
+                View latest projects
               </a>
               <a href="#contact" className="neu-pressable px-6 py-3 inline-flex items-center gap-2 text-sm font-medium">
                 Get in touch
@@ -37,8 +197,7 @@ const Hero = () => {
               {[
                 { icon: Github, href: "https://github.com/KushagraSahu20012000", label: "GitHub" },
                 { icon: Linkedin, href: "https://www.linkedin.com/in/kushagra-sahu-425548183", label: "LinkedIn" },
-                { icon: Mail, href: "mailto:kushagrasahu166@gmail.com", label: "Email" },
-                { icon: Award, href: "https://credentials.databricks.com/profile/kushagrasahu166788/wallet", label: "Databricks" },
+                { icon: Mail, href: "mailto:kush20sahu@gmail.com", label: "Email" },
               ].map(({ icon: Icon, href, label }) => (
                 <a
                   key={label}
@@ -55,21 +214,57 @@ const Hero = () => {
           </div>
 
           <div className="relative flex flex-col items-center gap-6">
-            <div className="relative">
+            <div ref={orbitHostRef} className="relative isolate">
               <div className="w-56 h-56 md:w-64 md:h-64 rounded-full neu flex items-center justify-center">
-                <div className="w-44 h-44 md:w-52 md:h-52 rounded-full neu-inset flex items-center justify-center">
-                  <span className="font-display text-6xl md:text-7xl font-bold text-primary text-glow">KS</span>
+                <div className="w-44 h-44 md:w-52 md:h-52 rounded-full neu-inset overflow-hidden">
+                  <img
+                    src={heroImageSrc}
+                    alt="Portrait of Kushagra Sahu"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               </div>
-              <div className="absolute -top-4 -right-6 neu-sm p-3 w-28 text-muted-foreground">
-                <RegressionScatter className="w-full h-auto" />
-              </div>
-              <div className="absolute -bottom-6 -left-8 neu-sm p-2 text-muted-foreground/70 hidden sm:block">
-                <AIRobot className="w-14 h-auto" />
-              </div>
+
+              {robotTrails.map((trail) => (
+                <span
+                  key={trail.id}
+                  className="pointer-events-none absolute top-1/2 left-1/2 z-30 hidden sm:block"
+                  style={{
+                    width: trail.size,
+                    height: trail.size,
+                    transform: `translate(-50%, -50%) translate3d(${trail.x}px, ${trail.y}px, 0) scale(${trail.scale}) rotate(${trail.rotation}deg)`,
+                    opacity: trail.opacity,
+                    clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)",
+                    background:
+                      "linear-gradient(145deg, hsl(var(--primary-glow) / 1) 0%, hsl(var(--primary) / 0.86) 60%, hsl(var(--primary) / 0.4) 100%)",
+                    boxShadow:
+                      "0 0 10px hsl(var(--primary) / 0.58), 0 0 18px hsl(var(--primary-glow) / 0.42)",
+                    filter: "saturate(1.25)",
+                  }}
+                />
+              ))}
+
+              <button
+                type="button"
+                onClick={triggerRobotOrbit}
+                aria-label="Orbit robot around profile image"
+                className="absolute top-1/2 left-1/2 z-50 hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-border/55 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/55"
+                style={{
+                  transform: `translate(-50%, -50%) rotate(${orbitAngle}deg) translateX(${orbitRadius}px) rotate(${-orbitAngle}deg)`,
+                  background: "hsl(var(--surface-raised) / 0.98)",
+                  boxShadow:
+                    "0 6px 14px hsl(var(--neu-dark) / 0.26), -3px -3px 10px hsl(var(--neu-light) / 0.24), inset 0 1px 0 hsl(var(--neu-light) / 0.18)",
+                }}
+              >
+                <span
+                  className={`transition-transform duration-200 ${isOrbiting ? "scale-95" : "scale-100"}`}
+                >
+                  <AIRobot className="w-7 h-auto" />
+                </span>
+              </button>
             </div>
-            <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
-              Kushagra Sahu · Indore, IN
+            <p className="font-display text-lg md:text-2xl font-bold tracking-[0.18em] text-primary text-glow uppercase">
+              Kushagra Sahu
             </p>
           </div>
         </div>
