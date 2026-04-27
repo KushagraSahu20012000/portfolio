@@ -116,7 +116,7 @@ const ProjectBrightMinds = () => {
           {[
             { k: "Role", v: "Full-stack AI-native builder" },
             { k: "Workflow", v: "Copilot + frontier models" },
-            { k: "Approach", v: "100% vibe-coded" },
+            { k: "Architecture", v: "React + LangChain/LangGraph" },
             { k: "Status", v: "Live now" },
           ].map((item) => (
             <div key={item.k} className="neu p-5">
